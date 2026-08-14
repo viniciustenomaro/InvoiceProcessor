@@ -12,7 +12,7 @@ namespace Domain.Invoice.Validators
             RuleFor(prop => prop.Tipo).NotEmpty()
                 .WithMessage("tipo nao informado");
 
-            RuleFor(prop => prop.Tipo).Must(value => AllowedTypes.Contains(value?.Trim()))
+            RuleFor(prop => prop.Tipo).Must(value => AllowedTypes.Contains(value?.Trim(), StringComparer.OrdinalIgnoreCase))
                 .WithMessage("tipo nao aceito");
 
             RuleFor(prop => prop.Numero).NotEmpty()

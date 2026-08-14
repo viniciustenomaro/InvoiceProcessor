@@ -58,6 +58,20 @@ namespace Domain.Tests.Invoice
         }
 
         [Theory]
+        [InlineData("nfe")]
+        [InlineData("Nfe")]
+        [InlineData("NFE")]
+        public void Should_NotHaveError_When_TipoIsAllowed_RegardlessOfCasing(string tipo)
+        {
+            var invoice = CreateValidInvoice();
+            invoice.Tipo = tipo;
+
+            var result = _validator.TestValidate(invoice);
+
+            result.ShouldNotHaveValidationErrorFor(x => x.Tipo);
+        }
+
+        [Theory]
         [InlineData(null)]
         [InlineData("")]
         public void Should_HaveError_When_NumeroIsNotInformed(string? numero)
