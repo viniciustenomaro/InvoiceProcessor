@@ -52,7 +52,7 @@ O tamanho máximo de documentos processados por batch é configurável em [src/H
 ```json
 {
   "BatchProcessing": {
-    "MaxBatchSize": 50
+    "MaxBatchSize": 20
   }
 }
 ```
