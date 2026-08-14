@@ -2,6 +2,11 @@
 
 Aplicação de console que lê um arquivo JSON contendo um lote de documentos fiscais, valida cada documento e gera um arquivo de resumo consolidado com o resultado do processamento.
 
+## Documentos aceitos
+
+Esta aplicação aceita atualmente documentos do(s) tipo(s):
+- NFE
+
 ## Estrutura do projeto
 
 ```
